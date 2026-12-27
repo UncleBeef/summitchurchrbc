@@ -1,9 +1,6 @@
 import type { Metadata } from "next";
 import { Roboto, Roboto_Slab } from "next/font/google";
 import { GoogleAnalytics } from "@next/third-parties/google";
-import { Header } from "@/components/layout/Header";
-import { Footer } from "@/components/layout/Footer";
-import { OrganizationJsonLd, WebSiteJsonLd } from "@/components/JsonLd";
 import { buildMetadata } from "@/lib/seo";
 import { getSiteConfig } from "@/lib/content";
 import "./globals.css";
@@ -37,15 +34,7 @@ export default function RootLayout({
   return (
     <html lang="en" className={`${roboto.variable} ${robotoSlab.variable} h-full`}>
       <body className="min-h-full">
-        <div className="min-h-full bg-surface">
-          <div className="mx-auto min-h-full max-w-6xl bg-white shadow-lg">
-            <OrganizationJsonLd />
-            <WebSiteJsonLd />
-            <Header />
-            <main>{children}</main>
-            <Footer />
-          </div>
-        </div>
+        {children}
         {site.analyticsId && <GoogleAnalytics gaId={site.analyticsId} />}
       </body>
     </html>
