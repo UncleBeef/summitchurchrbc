@@ -62,6 +62,11 @@ export function resolvePlayMedia(raw: string): PlayMedia {
   const trimmed = raw.trim();
   if (!trimmed) return { kind: "placeholder" };
 
+  // Site-hosted files, such as /videos/summit-kids-christmas-play-2026.mp4
+  if (trimmed.startsWith("/") && /\.(mp4|webm|ogg|ogv|m4v)(\?|$)/i.test(trimmed)) {
+    return { kind: "file", src: trimmed };
+  }
+
   let url: URL;
   try {
     url = new URL(trimmed);
