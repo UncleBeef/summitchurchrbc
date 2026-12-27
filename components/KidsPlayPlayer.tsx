@@ -41,7 +41,14 @@ export function KidsPlayPlayer({ videoUrl, title }: { videoUrl: string; title: s
   if (media.kind === "file") {
     return (
       <div className="aspect-video w-full overflow-hidden rounded-sm border border-[#c9a227]/40 bg-black">
-        <video className="h-full w-full" controls playsInline preload="metadata" title={title}>
+        <video
+          className="h-full w-full object-contain"
+          controls
+          playsInline
+          preload="metadata"
+          poster="/videos/summit-kids-christmas-play-2026-poster.jpg"
+          title={title}
+        >
           <source src={media.src} />
         </video>
       </div>
