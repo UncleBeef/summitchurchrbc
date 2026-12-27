@@ -7,13 +7,32 @@ import { buildMetadata } from "@/lib/seo";
 
 const play = getKidsChristmasPlay();
 
+const shareImage = {
+  url: "https://www.summitchurchrbc.com/images/summit-kids-christmas-play-2026-share.jpg",
+  width: 1920,
+  height: 1080,
+  alt: "Summit Kids Christmas Play 2026 title screen",
+  type: "image/jpeg",
+};
+
+const baseMetadata = buildMetadata({
+  title: "Summit Kids Christmas Play 2026",
+  description:
+    "Watch the Summit Kids Christmas Play 2026 from Summit Church in Rainbow City, AL, or download the video.",
+  path: "/summit-kids-christmas-play-2026/",
+  image: shareImage.url,
+});
+
 export const metadata: Metadata = {
-  ...buildMetadata({
-    title: "Summit Kids Christmas Play 2026",
-    description:
-      "Watch the Summit Kids Christmas Play 2026 from Summit Church in Rainbow City, AL, or download the video.",
-    path: "/summit-kids-christmas-play-2026/",
-  }),
+  ...baseMetadata,
+  openGraph: {
+    ...baseMetadata.openGraph,
+    images: [shareImage],
+  },
+  twitter: {
+    ...baseMetadata.twitter,
+    images: [shareImage],
+  },
   robots: {
     index: false,
     follow: false,
